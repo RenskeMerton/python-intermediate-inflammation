@@ -1,3 +1,3 @@
 # API Reference
 
-:::inflammation.models:
+:::inflammation.models

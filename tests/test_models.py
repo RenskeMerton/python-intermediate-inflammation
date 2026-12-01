@@ -90,7 +90,7 @@ def test_daily_min(test, expected):
 def test_daily_min_string():
     """Test for TypeError when passing strings"""
     with pytest.raises(TypeError):
-    error_expected = daily_min([['Hello', 'there'], ['General', 'Kenobi']])
+        error_expected = daily_min([['Hello', 'there'], ['General', 'Kenobi']])
 
 @pytest.mark.parametrize('data, expected_standard_deviation', [
     ([0, 0, 0], 0.0),
@@ -98,6 +98,6 @@ def test_daily_min_string():
     ([0.0, 2.0], 1.0)
 ])
 def test_daily_standard_deviation(data, expected_standard_deviation):
-    result_data = s_dev(data)['standard deviation']
+    result_data = daily_s_dev(data)['standard deviation']
     npt.assert_approx_equal(result_data, expected_standard_deviation)
 
