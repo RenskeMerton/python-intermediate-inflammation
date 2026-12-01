@@ -8,7 +8,7 @@ and each column represents a single day across all patients.
 """
 
 import numpy as np
-
+import json
 
 def load_csv(filename):
     """Load a Numpy array from a CSV
@@ -65,7 +65,7 @@ def daily_s_dev(data):
     data_mean = np.mean(data, axis=0)
     devs = []
     for entry in data:
-        devs.append((entry - mmm) * (entry - mmm))
+        devs.append((entry - data_mean) * (entry - data_mean))
 
     s_dev2 = sum(devs) / len(data)
     s_dev = np.sqrt(s_dev2)
